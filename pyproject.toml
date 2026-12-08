@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ytaudio"
+version = "1.0.0"
+description = "High-fidelity YouTube audio extraction for videos and playlists."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Jitheandra Subramaniam" }]
+keywords = ["youtube", "audio", "yt-dlp", "ffmpeg", "playlist", "opus"]
+classifiers = [
+  "Environment :: Console",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Sound/Audio",
+]
+
+# Minimum versions, not frozen pins: yt-dlp must stay upgradable because
+# YouTube changes frequently.
+dependencies = [
+  "yt-dlp>=2025.1.1",
+  "mutagen>=1.47",
+  # macOS framework Python ships no CA bundle; yt-dlp uses certifi when present.
+  "certifi>=2024.2.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+ytaudio = "ytaudio.cli:entrypoint"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,4 @@
+# Runtime dependencies. Keep yt-dlp upgradable - YouTube changes often.
+yt-dlp>=2025.1.1
+mutagen>=1.47
+certifi>=2024.2.2
